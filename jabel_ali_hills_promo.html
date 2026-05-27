@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jabel Ali Hills – Saih Shuaib | Meraas Estates LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#C9A84C;
+--gold-light:#E8D5A3;
+--gold-dim:rgba(201,168,76,0.15);
+--dark:#0A0A08;
+--surface:#111109;
+--card:#161410;
+--border:#2a2520;
+--text:#F5F0E8;
+--muted:#9A9080;
+--muted-dim:#5a5248;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Montserrat',sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(10,10,8,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:2px;color:var(--gold-light)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:#0A0A08;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;text-decoration:none;font-weight:600;transition:background .2s}
+.nav-cta:hover{background:var(--gold-light)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,168,76,0.1) 0%,transparent 60%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.hero-badge{display:inline-block;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 18px;margin-bottom:2rem;animation:fadeUp .8s ease both}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);font-weight:300;line-height:1;letter-spacing:2px;margin-bottom:.5rem;animation:fadeUp .8s .1s ease both}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-loc{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;animation:fadeUp .8s .2s ease both}
+.hero-divider{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:0 auto 2rem;animation:fadeUp .8s .3s ease both}
+.hero-developer{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);opacity:.8;margin-bottom:3rem;animation:fadeUp .8s .4s ease both}
+.hero-scroll{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted-dim);animation:fadeUp .8s .6s ease both}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+.stat-cell{padding:2rem;text-align:center;border-right:1px solid var(--border);position:relative}
+.stat-cell:last-child{border-right:none}
+.stat-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.stat-value{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--gold-light)}
+
+/* PLOTS SECTION */
+.section{padding:6rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;margin-bottom:.5rem}
+.section-sub{font-size:11px;color:var(--muted);letter-spacing:1px}
+.section-divider{width:50px;height:1px;background:var(--gold);margin:1.5rem 0 3rem}
+
+.plots-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.plot-card{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;transition:border-color .3s,transform .3s;cursor:default}
+.plot-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.plot-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.plot-card:hover::before{transform:scaleX(1)}
+.plot-card-type{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.plot-card-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:1.5rem;line-height:1.2}
+.plot-specs{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
+.plot-spec{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:.7rem;border-bottom:1px solid rgba(42,37,32,0.6)}
+.plot-spec:last-child{border-bottom:none}
+.spec-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.spec-val{text-align:right}
+.spec-main{font-size:13px;font-weight:500;color:var(--text)}
+.spec-sub{font-size:10px;color:var(--muted)}
+.plot-tag{display:inline-block;font-size:8px;letter-spacing:2px;text-transform:uppercase;background:rgba(201,168,76,.08);color:var(--gold);padding:5px 12px;border:1px solid rgba(201,168,76,.2)}
+
+/* DEVELOPER SECTION */
+.dev-section{background:var(--surface);padding:6rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.dev-inner{max-width:800px;margin:0 auto;text-align:center}
+.dev-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:300;font-style:italic;color:var(--gold-light);margin:2rem 0;line-height:1.6}
+.dev-detail{font-size:11px;color:var(--muted);line-height:1.9;max-width:600px;margin:0 auto}
+
+/* CTA SECTION */
+.cta-section{padding:8rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.07) 0%,transparent 70%)}
+.cta-inner{position:relative;max-width:700px;margin:0 auto}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;margin-bottom:1rem}
+.cta-sub{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:3rem}
+.cta-divider{width:60px;height:1px;background:var(--gold);margin:0 auto 3rem}
+.cta-wa-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.cta-wa-number{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;color:var(--gold-light);margin-bottom:2.5rem}
+.cta-buttons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#0A0A08;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 32px;text-decoration:none;font-weight:600;transition:background .2s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 32px;border:1px solid var(--gold);text-decoration:none;font-weight:500;transition:all .2s;display:inline-block}
+.btn-outline:hover{background:var(--gold-dim)}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold-light);letter-spacing:2px}
+.footer-center{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted-dim)}
+.footer-right{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted-dim)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav{padding:1rem 1.5rem}
+.nav-links{display:none}
+.stats-bar{grid-template-columns:1fr}
+.stat-cell{border-right:none;border-bottom:1px solid var(--border)}
+.stat-cell:last-child{border-bottom:none}
+footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Meraas Estates</div>
+  <div class="nav-links">
+    <a href="#plots">Plots</a>
+    <a href="#developer">Developer</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://wa.me/15878321227" class="nav-cta">WhatsApp Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Exclusive Investment Opportunity</div>
+  <h1>Jabel Ali Hills<br><em>Saih Shuaib</em></h1>
+  <p class="hero-loc">Dubai, United Arab Emirates</p>
+  <div class="hero-divider"></div>
+  <p class="hero-developer">Master Developer: Meraas Estates L.L.C</p>
+  <p class="hero-scroll">↓ &nbsp; Scroll to explore</p>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <div class="stat-label">Community</div>
+    <div class="stat-value">Saih Shuaib</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-label">Plots Available</div>
+    <div class="stat-value">3 Only</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-label">Project</div>
+    <div class="stat-value">Jabel Ali Hills</div>
+  </div>
+</div>
+
+<!-- PLOTS SECTION -->
+<section class="section" id="plots">
+  <div class="section-inner">
+    <p class="section-tag">Available Plots</p>
+    <h2 class="section-title">Three Premium Plots<br>in One Master Community</h2>
+    <div class="section-divider"></div>
+
+    <div class="plots-grid">
+      <!-- Plot A -->
+      <div class="plot-card reveal">
+        <div class="plot-card-type">Building Plot A</div>
+        <div class="plot-card-name">Apartment<br>Development</div>
+        <div class="plot-specs">
+          <div class="plot-spec">
+            <span class="spec-label">Plot Area</span>
+            <div class="spec-val">
+              <div class="spec-main">1,096.85 m²</div>
+              <div class="spec-sub">11,806 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">GFA</span>
+            <div class="spec-val">
+              <div class="spec-main">2,413 m²</div>
+              <div class="spec-sub">25,973 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">Height</span>
+            <div class="spec-val"><div class="spec-main">G + 4</div></div>
+          </div>
+        </div>
+        <span class="plot-tag">Residential Apartments</span>
+      </div>
+
+      <!-- Plot B -->
+      <div class="plot-card reveal" style="transition-delay:.1s">
+        <div class="plot-card-type">Building Plot B</div>
+        <div class="plot-card-name">Apartment<br>Development</div>
+        <div class="plot-specs">
+          <div class="plot-spec">
+            <span class="spec-label">Plot Area</span>
+            <div class="spec-val">
+              <div class="spec-main">1,093.66 m²</div>
+              <div class="spec-sub">11,772 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">GFA</span>
+            <div class="spec-val">
+              <div class="spec-main">2,406 m²</div>
+              <div class="spec-sub">25,898 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">Height</span>
+            <div class="spec-val"><div class="spec-main">G + 4</div></div>
+          </div>
+        </div>
+        <span class="plot-tag">Residential Apartments</span>
+      </div>
+
+      <!-- Villa Plot -->
+      <div class="plot-card reveal" style="transition-delay:.2s;border-color:#3a2e1a">
+        <div class="plot-card-type" style="color:#E8C97A">Villa Plot</div>
+        <div class="plot-card-name">Luxury Villa<br>Plot</div>
+        <div class="plot-specs">
+          <div class="plot-spec">
+            <span class="spec-label">Plot Area</span>
+            <div class="spec-val">
+              <div class="spec-main">986.09 m²</div>
+              <div class="spec-sub">10,614 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">GFA</span>
+            <div class="spec-val">
+              <div class="spec-main">640.97 m²</div>
+              <div class="spec-sub">6,899 ft²</div>
+            </div>
+          </div>
+          <div class="plot-spec">
+            <span class="spec-label">Height</span>
+            <div class="spec-val"><div class="spec-main">G + 1</div></div>
+          </div>
+        </div>
+        <span class="plot-tag" style="background:rgba(232,201,122,.08);color:#E8C97A;border-color:rgba(232,201,122,.2)">Residential Villa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER SECTION -->
+<div class="dev-section reveal" id="developer">
+  <div class="dev-inner">
+    <p class="section-tag" style="text-align:center">The Developer</p>
+    <h2 class="section-title" style="text-align:center">Meraas Estates L.L.C</h2>
+    <div class="section-divider" style="margin:1.5rem auto 2rem"></div>
+    <p class="dev-quote">"One of Dubai's most prestigious master developers — synonymous with quality, vision, and enduring value."</p>
+    <p class="dev-detail">
+      Meraas Estates LLC is the master developer behind Jabel Ali Hills, a landmark community in the Saih Shuaib corridor. Known for delivering world-class communities across Dubai, Meraas brings unmatched expertise in master-planned developments. These rare plots represent an opportunity to develop within a trusted, established ecosystem.
+    </p>
+  </div>
+</div>
+
+<!-- CTA SECTION -->
+<section class="cta-section reveal" id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title">Secure Your Plot Today</h2>
+    <p class="cta-sub">Limited availability — these plots won't last</p>
+    <div class="cta-divider"></div>
+    <p class="cta-wa-label">WhatsApp / Enquiries</p>
+    <p class="cta-wa-number">+1 587 832 1227</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:-.5rem;margin-bottom:1.5rem;letter-spacing:1px;">or email: <a href="mailto:zhussain@outlook.com" style="color:var(--gold-light);text-decoration:none;">zhussain@outlook.com</a></p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/15878321227?text=I'm%20interested%20in%20Jabel%20Ali%20Hills%20plots" class="btn-gold">WhatsApp Us Now</a>
+      <a href="mailto:zhussain@outlook.com?subject=Jabel Ali Hills – Plot Enquiry&body=Hello, I am interested in the Jabel Ali Hills plots. Please send me more details." class="btn-outline">Send Email Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Meraas Estates L.L.C</div>
+  <div class="footer-center">Jabel Ali Hills · Saih Shuaib 1 · Dubai, UAE</div>
+  <div class="footer-right">© 2026 All Rights Reserved</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.15});
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
